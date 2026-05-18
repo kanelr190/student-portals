@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Pravesh Portal</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f1f5f9;
+margin:0;
+padding:15px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1,h2{
+color:#1d4ed8;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:10px;
+box-sizing:border-box;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:12px;
+border-radius:10px;
+margin-top:15px;
+width:100%;
+font-size:16px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#dbeafe;
+}
+
+.success{
+background:#dcfce7;
+padding:10px;
+border-radius:10px;
+margin-top:10px;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>Student Pravesh Portal</h1>
+<p>Online Admission & Merit System</p>
+</div>
+
+<div class="box">
+
+<h2>Student Registration</h2>
+
+<input type="text" id="name" placeholder="Student Name">
+
+<input type="text" id="father" placeholder="Father Name">
+
+<input type="number" id="marks" placeholder="Marks">
+
+<select id="category">
+<option>GEN</option>
+<option>OBC</option>
+<option>SC</option>
+<option>ST</option>
+</select>
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="registerStudent()">Register Student</button>
+
+<div class="success" id="msg">
+Student Registered Successfully
+</div>
+
+</div>
+
+<div class="box">
+
+<h2>Student Login</h2>
+
+<input type="text" id="loginName" placeholder="Student Name">
+
+<input type="password" id="loginPassword" placeholder="Password">
+
+<button onclick="loginStudent()">Login</button>
+
+<p id="loginResult"></p>
+
+</div>
+
+<div class="box">
+
+<h2>Merit List</h2>
+
+<table id="meritTable">
+
+<tr>
+<th>Rank</th>
+<th>Name</th>
+<th>Father</th>
+<th>Marks</th>
+<th>Category</th>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+let students=[];
+
+function registerStudent(){
+
+let name=document.getElementById("name").value;
+let father=document.getElementById("father").value;
+let marks=document.getElementById("marks").value;
+let category=document.getElementById("category").value;
+let password=document.getElementById("password").value;
+
+students.push({
+name,
+father,
+marks:parseInt(marks),
+category,
+password
+});
+
+students.sort((a,b)=>b.marks-a.marks);
+
+updateMerit();
+
+document.getElementById("msg").style.display="block";
+
+document.getElementById("name").value="";
+document.getElementById("father").value="";
+document.getElementById("marks").value="";
+document.getElementById("password").value="";
+
+}
+
+function updateMerit(){
+
+let table=document.getElementById("meritTable");
+
+table.innerHTML=`
+
+<tr>
+<th>Rank</th>
+<th>Name</th>
+<th>Father</th>
+<th>Marks</th>
+<th>Category</th>
+</tr>
+
+`;
+
+students.forEach((student,index)=>{
+
+table.innerHTML+=`
+
+<tr>
+<td>${index+1}</td>
+<td>${student.name}</td>
+<td>${student.father}</td>
+<td>${student.marks}</td>
+<td>${student.category}</td>
+</tr>
+
+`;
+
+});
+
+}
+
+function loginStudent(){
+
+let loginName=document.getElementById("loginName").value;
+let loginPassword=document.getElementById("loginPassword").value;
+
+let found=students.find(
+s=>s.name===loginName && s.password===loginPassword
+);
+
+if(found){
+
+document.getElementById("loginResult").innerHTML=
+"Login Successful";
+
+}else{
+
+document.getElementById("loginResult").innerHTML=
+"Wrong Name or Password";
+
+}
+
+}
+
+</script>
+
+</body>
+  </html>
